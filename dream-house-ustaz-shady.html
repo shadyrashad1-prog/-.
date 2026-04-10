@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>منزل الأحلام 🏠 — أستاذ شادي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--teal:#14b8a6;--cyan:#22d3ee;--gold:#fbbf24;--white:#f8fafc;--green:#10b981;--red:#ef4444;--purple:#8b5cf6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#0a1628,#13243f);color:var(--white);min-height:100vh;font-size:20px}
+.en{display:none;font-size:68%;color:#94a3b8;margin-top:3px}
+body.show-en .en{display:block}
+
+/* HEADER */
+header{background:#081020;padding:10px 16px;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+h1{color:var(--gold);font-size:22px;font-weight:900;text-shadow:0 0 20px rgba(251,191,36,0.3)}
+.hright{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.slide-badge{background:rgba(251,191,36,.15);border:2px solid var(--gold);color:var(--gold);padding:5px 14px;border-radius:20px;font-weight:900;font-size:15px;min-width:70px;text-align:center}
+
+/* BUTTONS */
+.btn{background:linear-gradient(135deg,var(--teal),var(--cyan));color:#0a1628;border:none;padding:8px 15px;border-radius:10px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;margin:2px;transition:.2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(34,211,238,.35)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#f59e0b)}
+.btn.red{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+.btn.sm{padding:5px 11px;font-size:13px}
+
+/* NAV */
+nav{background:#081020;padding:7px 10px;display:flex;gap:5px;overflow-x:auto;border-bottom:2px solid var(--teal);scrollbar-width:thin;scrollbar-color:var(--teal) #081020}
+nav::-webkit-scrollbar{height:3px}
+nav::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+nav button{background:#13243f;color:#ccc;border:2px solid #1e3a5f;padding:4px 10px;border-radius:7px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;transition:.2s}
+nav button.active{background:var(--gold);color:#0a1628;font-weight:900;border-color:var(--gold)}
+nav button:hover:not(.active){background:#1e3a5f;border-color:var(--teal)}
+
+/* MAIN */
+main{padding:18px;max-width:1280px;margin:0 auto}
+.station{background:rgba(19,36,63,.75);border:3px solid var(--teal);border-radius:20px;padding:26px;animation:fade .35s;backdrop-filter:blur(4px)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.phase{display:inline-block;background:var(--gold);color:#0a1628;padding:5px 16px;border-radius:20px;font-weight:900;margin-bottom:10px;font-size:16px}
+h2{color:var(--gold);font-size:26px;margin-bottom:16px;text-align:center;border-bottom:3px dashed var(--cyan);padding-bottom:10px}
+.progress{text-align:center;color:var(--cyan);font-size:18px;margin:8px 0;font-weight:700}
+
+/* FLOATING ELEMENTS */
+.score-badge{position:fixed;top:82px;left:12px;background:var(--gold);color:#0a1628;padding:9px 14px;border-radius:12px;font-weight:900;font-size:16px;z-index:50;box-shadow:0 4px 15px rgba(251,191,36,.4)}
+.timer-badge{position:fixed;top:82px;right:12px;background:rgba(8,16,32,.95);border:2px solid var(--cyan);color:var(--cyan);padding:7px 13px;border-radius:12px;font-weight:900;font-size:18px;z-index:50;display:none;transition:.3s}
+.timer-badge.on{display:block}
+.timer-badge.urgent{color:var(--red);border-color:var(--red);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* GRID & CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:16px 0}
+.card{background:linear-gradient(135deg,#1e3a5f,#0f2847);border:3px solid var(--cyan);border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 6px 20px rgba(34,211,238,.2)}
+.card.selected{border-color:var(--gold);box-shadow:0 0 22px rgba(251,191,36,.4)}
+.word{font-size:26px;font-weight:900;color:var(--gold)}
+.meaning{font-size:16px;color:var(--cyan);margin-top:5px}
+.speak{background:var(--teal);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;margin-top:8px;transition:.2s}
+.speak:hover{background:var(--cyan);transform:scale(1.1)}
+
+/* GAME STATES */
+.correct{background:linear-gradient(135deg,#065f46,#10b981)!important;border-color:#10b981!important;animation:pulse .5s}
+.wrong{background:linear-gradient(135deg,#7f1d1d,#ef4444)!important;border-color:#ef4444!important;animation:shake .4s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* TEXT */
+.text-box{background:#0a1628;padding:22px;border-radius:14px;border:2px solid var(--teal);font-size:21px;line-height:2.1;margin:12px 0}
+
+/* Q-BOX */
+.q-box{background:linear-gradient(135deg,#1e3a5f,#0f2847);border:3px solid var(--gold);border-radius:16px;padding:22px;margin:12px 0}
+.q-text{font-size:24px;margin-bottom:14px;font-weight:700;text-align:center;line-height:1.6}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:11px}
+.opt{background:#13243f;border:2px solid var(--cyan);border-radius:12px;padding:14px;cursor:pointer;text-align:center;font-size:20px;font-weight:700;transition:.2s}
+.opt:hover{background:#1e3a5f;transform:translateY(-2px);border-color:var(--gold)}
+
+/* MATCH */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0}
+.match-col{display:flex;flex-direction:column;gap:9px}
+
+/* IMG CARD */
+.img-card{background:#13243f;border:3px solid var(--cyan);border-radius:14px;padding:10px;text-align:center}
+.img-card img{width:100%;height:190px;object-fit:cover;border-radius:10px}
+
+/* FEEDBACK */
+.feedback{text-align:center;font-size:20px;margin:12px 0;padding:13px;border-radius:12px;font-weight:900}
+.feedback.ok{background:linear-gradient(135deg,#064e3b,#065f46)}
+.feedback.no{background:linear-gradient(135deg,#7f1d1d,#991b1b)}
+
+/* USTAZ TIP */
+.tip{background:linear-gradient(135deg,rgba(20,184,166,.12),rgba(34,211,238,.08));border:2px solid var(--teal);border-radius:14px;padding:13px 18px;margin:12px 0;display:flex;align-items:center;gap:13px}
+.tip .av{font-size:34px}
+.tip .tt{font-size:17px;color:var(--cyan)}
+.tip .tt strong{color:var(--gold)}
+
+/* OUTCOME CARDS */
+.oc{background:linear-gradient(135deg,#1e3a5f,#0f2847);border:2px solid var(--teal);border-radius:14px;padding:16px;margin:9px 0;display:flex;align-items:center;gap:13px;animation:slideIn .4s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+.oc-num{background:var(--gold);color:#0a1628;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
+
+/* WORD MAP */
+.wm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.wm-btn{background:linear-gradient(135deg,#1e3a5f,#0f2847);border:3px solid var(--cyan);border-radius:14px;padding:18px;text-align:center;cursor:pointer;transition:.3s}
+.wm-btn:hover{transform:translateY(-4px);border-color:var(--gold)}
+.wm-btn.active{border-color:var(--gold);background:linear-gradient(135deg,#2a4a7f,#1a3360)}
+.wm-info{background:#0a1628;border:2px solid var(--teal);border-radius:14px;padding:18px;margin:14px 0;animation:fade .3s}
+.wm-row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.wm-tag{background:var(--gold);color:#0a1628;padding:5px 13px;border-radius:18px;font-weight:900;font-size:15px;white-space:nowrap}
+.wm-val{color:var(--cyan);font-size:19px;font-weight:700}
+
+/* TRUE/FALSE */
+.tf-stmt{background:linear-gradient(135deg,#1e3a5f,#0f2847);border:3px solid var(--cyan);border-radius:14px;padding:18px;margin:10px 0}
+.tf-text{font-size:20px;font-weight:700;margin-bottom:12px;text-align:center;line-height:1.6}
+.tf-btns{display:flex;gap:11px;justify-content:center}
+.tf-btn{padding:11px 28px;border-radius:12px;border:none;font:inherit;font-size:19px;font-weight:900;cursor:pointer;transition:.2s}
+.tf-btn.yes{background:linear-gradient(135deg,var(--green),#059669);color:#fff}
+.tf-btn.no{background:linear-gradient(135deg,var(--red),#dc2626);color:#fff}
+.tf-btn:hover:not(:disabled){transform:scale(1.06)}
+.tf-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* CLASSIFY */
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:18px 0}
+.cl-zone{background:rgba(8,16,32,.6);border:3px dashed var(--cyan);border-radius:16px;padding:14px;min-height:160px;text-align:center;transition:.3s}
+.cl-zone h3{color:var(--gold);font-size:20px;margin-bottom:12px;font-weight:900}
+.cl-zone.hl{border-color:var(--gold);background:rgba(251,191,36,.08);cursor:pointer}
+.cl-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0;min-height:48px}
+.cl-item{background:linear-gradient(135deg,#1e3a5f,#0f2847);border:2px solid var(--cyan);border-radius:9px;padding:9px 14px;cursor:pointer;font-size:18px;font-weight:700;transition:.2s;display:inline-block}
+.cl-item:hover{border-color:var(--gold);transform:scale(1.05)}
+.cl-item.placed{cursor:default}
+.cl-dropped{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+
+/* STRUCT GAME */
+.struct-sentence{background:#0a1628;border:2px solid var(--teal);border-radius:12px;padding:18px;text-align:center;font-size:21px;line-height:3;margin:14px 0}
+.blank-slot{display:inline-block;border:2px dashed var(--gold);padding:3px 12px;border-radius:9px;color:var(--gold);min-width:130px;text-align:center;font-weight:900;transition:.3s}
+.blank-slot.filled{border-style:solid;color:var(--white);background:rgba(251,191,36,.15)}
+
+/* CERT */
+.cert{background:linear-gradient(135deg,#0f2847,#0a1628);border:6px double var(--gold);border-radius:20px;padding:30px;text-align:center;margin-top:20px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  body{font-size:16px}
+  h1{font-size:16px}
+  .match-grid{grid-template-columns:1fr}
+  h2{font-size:20px}
+  .q-text{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏠 منزل الأحلام — أستاذ شادي</h1>
+  <div class="hright">
+    <span class="slide-badge" id="slideBadge">١ / ٢٠</span>
+    <button class="btn sm gold" onclick="document.body.classList.toggle('show-en')" title="ترجمة">🌐</button>
+    <button class="btn sm" id="fsBtn" onclick="toggleFS()" title="ملء الشاشة">⛶</button>
+    <button class="btn sm" id="timerBtn" onclick="toggleTimer()" title="مؤقت">⏱️</button>
+    <button class="btn sm red" onclick="resetPts()" title="إعادة النقاط">↺</button>
+    <button class="btn sm" onclick="prev()">◀ السابق</button>
+    <button class="btn sm gold" onclick="next()">التالي ▶</button>
+  </div>
+</header>
+
+<div class="score-badge">⭐ <span id="pts">0</span> &nbsp;🔥<span id="streak">0</span></div>
+<div class="timer-badge" id="timerBadge">⏱️ <span id="timerDisp">3:00</span></div>
+
+<nav id="nav"></nav>
+<main><div id="stage" class="station"></div></main>
+
+<script>
+// ═══ DATA ═══════════════════════════════════════════════════════════
+const VOCAB=[
+  {ar:'السكن',     en:'Housing',          m:'مكان للعيش',         opp:'اللاسكن', pl:'مساكن',       type:'اسم'},
+  {ar:'مشكلة',     en:'Problem',          m:'شيء صعب',            opp:'حل',       pl:'مشاكل',       type:'اسم'},
+  {ar:'الإيجارات', en:'Rents',            m:'مال السكن الشهري',   opp:'التملّك', pl:'—',            type:'اسم'},
+  {ar:'دول',       en:'Countries',        m:'بلاد العالم',        opp:'مدن',      pl:'—',            type:'اسم'},
+  {ar:'المدن',     en:'Cities',           m:'أماكن كبيرة',        opp:'قرى',      pl:'—',            type:'اسم'},
+  {ar:'منازل',     en:'Houses',           m:'بيوت',               opp:'خلاء',     pl:'—',            type:'اسم'},
+  {ar:'عائلات',    en:'Families',         m:'أسر',                opp:'عزاب',     pl:'—',            type:'اسم'},
+  {ar:'أفراد',     en:'Individuals',      m:'أشخاص',              opp:'جماعات',   pl:'—',            type:'اسم'},
+  {ar:'شوارع',     en:'Streets',          m:'طرقات',              opp:'بيوت',     pl:'—',            type:'اسم'},
+  {ar:'اللاسكن',   en:'Homelessness',     m:'بلا منزل',           opp:'السكن',    pl:'—',            type:'اسم'},
+  {ar:'معقّدة',    en:'Complex',          m:'صعبة جداً',          opp:'بسيطة',    pl:'—',            type:'صفة'},
+  {ar:'ارتفاع',    en:'Rise/Increase',    m:'زيادة',              opp:'انخفاض',   pl:'ارتفاعات',    type:'اسم'},
+  {ar:'أسباب',     en:'Causes/Reasons',   m:'دواعي',              opp:'نتائج',    pl:'—',            type:'اسم'},
+  {ar:'دعم حكومي', en:'Government Support',m:'مساعدة الدولة',    opp:'إهمال',    pl:'—',            type:'اسم'},
+  {ar:'تناسب',     en:'Suitability',      m:'يلائم ويناسب',       opp:'لا يناسب',pl:'—',            type:'فعل'},
+];
+
+// ═══ STATE ═══════════════════════════════════════════════════════════
+let pts=0,streak=0,cur=0;
+let timerSec=180,timerOn=false,timerIv=null;
+
+// ═══ DOM REFS (declared after body) ══════════════════════════════════
+let ptsEl,streakEl,timerBadge,timerDisp,slideBadge;
+
+window.addEventListener('DOMContentLoaded',()=>{
+  ptsEl=document.getElementById('pts');
+  streakEl=document.getElementById('streak');
+  timerBadge=document.getElementById('timerBadge');
+  timerDisp=document.getElementById('timerDisp');
+  slideBadge=document.getElementById('slideBadge');
+  buildNav();
+  go(0);
+});
+
+// ═══ SCORE ═══════════════════════════════════════════════════════════
+function upd(){if(ptsEl)ptsEl.textContent=pts;if(streakEl)streakEl.textContent=streak}
+function win(){pts+=10;streak++;confetti();beep(880);upd()}
+function lose(){streak=0;beep(220);upd()}
+function resetPts(){pts=0;streak=0;upd()}
+
+// ═══ AUDIO ═══════════════════════════════════════════════════════════
+function beep(f){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.value=.09;o.start();setTimeout(()=>o.stop(),180)}catch(e){}}
+function say(t){const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.cancel();speechSynthesis.speak(u)}
+
+// ═══ CONFETTI ════════════════════════════════════════════════════════
+function confetti(){for(let i=0;i<28;i++){const c=document.createElement('div');c.style.cssText=`position:fixed;width:10px;height:10px;left:${Math.random()*100}vw;top:-20px;background:${['#fbbf24','#22d3ee','#10b981','#8b5cf6'][i%4]};z-index:9999;pointer-events:none;border-radius:${i%2?'50%':'2px'}`;document.body.appendChild(c);c.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(100vh) rotate(${720+i*30}deg)`,opacity:0}],{duration:1600+i*30}).onfinish=()=>c.remove()}}
+
+// ═══ FULLSCREEN ══════════════════════════════════════════════════════
+function toggleFS(){if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(()=>{})}else{document.exitFullscreen()}}
+document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('fsBtn');if(b)b.textContent=document.fullscreenElement?'✕':'⛶'})
+
+// ═══ TIMER ═══════════════════════════════════════════════════════════
+function toggleTimer(){
+  if(!timerOn){
+    timerSec=180;timerOn=true;
+    timerBadge.className='timer-badge on';
+    timerIv=setInterval(()=>{
+      timerSec--;
+      const m=Math.floor(timerSec/60),s=timerSec%60;
+      timerDisp.textContent=`${m}:${s.toString().padStart(2,'0')}`;
+      if(timerSec<=30)timerBadge.className='timer-badge on urgent';
+      if(timerSec<=0){clearInterval(timerIv);timerOn=false;timerBadge.innerHTML='⏰ انتهى!'}
+    },1000);
+  }else{clearInterval(timerIv);timerOn=false;timerBadge.className='timer-badge'}
+}
+
+// ═══ SLIDE COUNTER ════════════════════════════════════════════════════
+const AR_NUMS=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦','١٧','١٨','١٩','٢٠'];
+function updateBadge(){if(slideBadge)slideBadge.textContent=`${AR_NUMS[cur]} / ${AR_NUMS[ST.length-1]}`}
+
+// ═══ GAME ENGINE ══════════════════════════════════════════════════════
+function runGame(cid,questions,onDone){
+  let qi=0,score=0;
+  const c=()=>document.getElementById(cid);
+  function render(){
+    const el=c();if(!el)return;
+    if(qi>=questions.length){
+      const pct=Math.round(score/questions.length*100);
+      const stars=pct>=90?'⭐⭐⭐':pct>=70?'⭐⭐':'⭐';
+      el.innerHTML=`<div class="q-box" style="text-align:center">
+        <div style="font-size:50px;margin-bottom:10px">${stars}</div>
+        <div class="q-text">انتهت! النتيجة: ${score}/${questions.length} (${pct}%)</div>
+        <button class="btn gold" onclick="window._rg_${cid}()">🔄 إعادة</button>
+      </div>`;
+      window[`_rg_${cid}`]=()=>{qi=0;score=0;render()};
+      if(score===questions.length)confetti();
+      if(onDone)onDone(score,questions.length);
+      return;
+    }
+    const q=questions[qi];
+    el.innerHTML=`<div class="progress">سؤال ${qi+1} / ${questions.length}</div>
+      <div class="q-box">
+        <div class="q-text">${q.q}</div>
+        <div class="opts">${q.opts.map((o,i)=>`<div class="opt" data-i="${i}">${o}</div>`).join('')}</div>
+        <div id="fb_${cid}"></div>
+      </div>`;
+    el.querySelectorAll('.opt').forEach(opt=>{opt.onclick=()=>{
+      if(opt.dataset.d)return;
+      el.querySelectorAll('.opt').forEach(x=>x.dataset.d=1);
+      const fb=document.getElementById('fb_'+cid);
+      if(+opt.dataset.i===q.a){
+        opt.classList.add('correct');win();score++;
+        if(fb)fb.innerHTML='<div class="feedback ok">✅ أحسنت! 🌟</div>';
+      }else{
+        opt.classList.add('wrong');lose();
+        el.querySelectorAll('.opt')[q.a].classList.add('correct');
+        if(fb)fb.innerHTML=`<div class="feedback no">❌ الصواب: <b>${q.opts[q.a]}</b>${q.exp?`<br><span style="font-size:15px">${q.exp}</span>`:''}`;
+      }
+      setTimeout(()=>{qi++;render()},1900);
+    }});
+  }
+  render();
+}
+
+// ═══ MATCH HELPERS ════════════════════════════════════════════════════
+let mSel=null,mDone=0;
+function buildMatch(){
+  mSel=null;mDone=0;
+  const sub=VOCAB.slice(0,8);
+  const R=sub.map(v=>v.m).sort(()=>Math.random()-.5);
+  const lc=document.getElementById('mL'),rc=document.getElementById('mR');
+  if(!lc||!rc)return;
+  lc.innerHTML=sub.map(v=>`<div class="card" data-w="${v.ar}"><div class="word" style="font-size:20px">${v.ar}</div></div>`).join('');
+  rc.innerHTML=R.map(m=>`<div class="card" data-m="${m}"><div class="meaning" style="font-size:18px">${m}</div></div>`).join('');
+  lc.querySelectorAll('.card').forEach(el=>el.onclick=()=>{
+    if(el.classList.contains('correct'))return;
+    lc.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');mSel=el;
+  });
+  rc.querySelectorAll('.card').forEach(el=>el.onclick=()=>{
+    if(!mSel||el.classList.contains('correct'))return;
+    const v=VOCAB.find(v=>v.ar===mSel.dataset.w);
+    if(el.dataset.m===v.m){
+      el.classList.add('correct');mSel.classList.add('correct');mSel.classList.remove('selected');
+      win();mDone++;mSel=null;
+      if(mDone===sub.length){setTimeout(()=>{const mg=document.querySelector('.match-grid');if(mg)mg.insertAdjacentHTML('afterend','<div class="feedback ok">🏆 ممتاز! أكملت كل الكلمات!</div>');confetti()},200)}
+    }else{el.classList.add('wrong');lose();setTimeout(()=>el.classList.remove('wrong'),600)}
+  });
+}
+
+let aSel=null,aDone=0;
+function buildAntonyms(){
+  aSel=null;aDone=0;
+  const pairs=VOCAB.filter(v=>v.opp!=='—').slice(0,7);
+  const R=pairs.map(v=>v.opp).sort(()=>Math.random()-.5);
+  const lc=document.getElementById('antL'),rc=document.getElementById('antR');
+  if(!lc||!rc)return;
+  lc.innerHTML=pairs.map(v=>`<div class="card" data-w="${v.ar}"><div class="word" style="font-size:20px">${v.ar}</div></div>`).join('');
+  rc.innerHTML=R.map(m=>`<div class="card" data-m="${m}"><div class="word" style="font-size:20px;color:var(--red)">${m}</div></div>`).join('');
+  lc.querySelectorAll('.card').forEach(el=>el.onclick=()=>{
+    if(el.classList.contains('correct'))return;
+    lc.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');aSel=el;
+  });
+  rc.querySelectorAll('.card').forEach(el=>el.onclick=()=>{
+    if(!aSel||el.classList.contains('correct'))return;
+    const v=VOCAB.find(v=>v.ar===aSel.dataset.w);
+    if(el.dataset.m===v.opp){
+      el.classList.add('correct');aSel.classList.add('correct');aSel.classList.remove('selected');
+      win();aDone++;aSel=null;
+      if(aDone===pairs.length){setTimeout(()=>confetti(),200)}
+    }else{el.classList.add('wrong');lose();setTimeout(()=>el.classList.remove('wrong'),600)}
+  });
+}
+
+// ═══ CLASSIFY HELPER ══════════════════════════════════════════════════
+function buildClassify(containerId,items,zones){
+  const el=document.getElementById(containerId);if(!el)return;
+  const shuffled=[...items].sort(()=>Math.random()-.5);
+  let placed={};
+  el.innerHTML=`
+    <div class="cl-bank" id="bank_${containerId}">${shuffled.map(it=>`<div class="cl-item" data-w="${it.word}" data-z="${it.zone}" onclick="clClick(this,'${containerId}')">${it.word}</div>`).join('')}</div>
+    <div class="cl-grid">${zones.map(z=>`<div class="cl-zone" id="cz_${containerId}_${z.id}"><h3>${z.label}</h3><div class="cl-dropped" id="cd_${containerId}_${z.id}"></div></div>`).join('')}</div>
+    <div id="cl_fb_${containerId}" style="margin-top:12px"></div>
+    <button class="btn gold" onclick="checkCl('${containerId}',${JSON.stringify(items)},${JSON.stringify(zones)})">✓ تحقق من الإجابات</button>
+    <button class="btn" onclick="resetCl('${containerId}',${JSON.stringify(items)},${JSON.stringify(zones)})" style="margin-right:8px">🔄 إعادة</button>`;
+  window[`_cl_active_${containerId}`]=null;
+}
+
+function clClick(item,cid){
+  if(item.classList.contains('placed'))return;
+  const activeId=window[`_cl_active_${cid}`];
+  document.querySelectorAll(`[id^="cz_${cid}_"]`).forEach(z=>z.classList.remove('hl'));
+  if(activeId===item.dataset.w){window[`_cl_active_${cid}`]=null;return}
+  window[`_cl_active_${cid}`]=item.dataset.w;
+  document.querySelectorAll(`[id^="cz_${cid}_"]`).forEach(z=>{
+    z.classList.add('hl');
+    z.onclick=()=>{
+      const drop=document.getElementById(`cd_${cid}_${z.id.replace(`cz_${cid}_`,'')}`);
+      if(drop){const clone=item.cloneNode(true);clone.classList.add('placed');clone.onclick=null;drop.appendChild(clone);item.classList.add('placed');item.style.opacity='.3';item.onclick=null;}
+      document.querySelectorAll(`[id^="cz_${cid}_"]`).forEach(zz=>{zz.classList.remove('hl');zz.onclick=null});
+      window[`_cl_active_${cid}`]=null;
+    };
+  });
+}
+
+function checkCl(cid,items,zones){
+  let correct=0;
+  items.forEach(it=>{
+    const drop=document.getElementById(`cd_${cid}_${it.zone}`);
+    const found=drop?[...drop.querySelectorAll('.cl-item')].find(x=>x.dataset.w===it.word):null;
+    if(found){found.classList.add('correct');correct++;}
+    else{
+      zones.forEach(z=>{
+        const d=document.getElementById(`cd_${cid}_${z.id}`);
+        if(d){const w=d.querySelector(`[data-w="${it.word}"]`);if(w)w.classList.add('wrong');}
+      });
+    }
+  });
+  const fb=document.getElementById(`cl_fb_${cid}`);
+  if(fb){
+    if(correct===items.length){win();confetti();fb.innerHTML='<div class="feedback ok">✅ ممتاز! كل الكلمات صحيحة!</div>';}
+    else{lose();fb.innerHTML=`<div class="feedback no">❌ ${correct}/${items.length} صحيحة — الكلمات باللون الأحمر في المكان الخطأ</div>`;}
+  }
+}
+
+function resetCl(cid,items,zones){buildClassify(cid,items,zones)}
+
+// ═══ WORD MAP ════════════════════════════════════════════════════════
+function showWmap(i){
+  const v=VOCAB[i];
+  document.querySelectorAll('.wm-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  const info=document.getElementById('wmapInfo');if(!info)return;
+  info.innerHTML=`<div class="wm-info">
+    <div style="text-align:center;margin-bottom:14px"><span class="word" style="font-size:38px">${v.ar}</span></div>
+    <div class="wm-row"><span class="wm-tag">النوع</span><span class="wm-val">${v.type}</span></div>
+    <div class="wm-row"><span class="wm-tag">المعنى</span><span class="wm-val">${v.m}</span></div>
+    <div class="wm-row"><span class="wm-tag">الضد</span><span class="wm-val" style="color:var(--red)">${v.opp}</span></div>
+    <div class="wm-row"><span class="wm-tag">الجمع/المفرد</span><span class="wm-val">${v.pl}</span></div>
+    <div class="wm-row"><span class="wm-tag">الترجمة</span><span class="wm-val" style="direction:ltr">${v.en}</span></div>
+    <button class="btn" onclick="say('${v.ar}')">🔊 استمع</button>
+  </div>`;
+}
+
+// ═══ TRUE/FALSE ═══════════════════════════════════════════════════════
+function checkTF(i,ans,correct,exp){
+  const box=document.getElementById('tf_'+i);if(!box)return;
+  box.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('tf_fb_'+i);
+  const ok=(ans===correct);
+  if(ok){win();if(fb)fb.innerHTML='<div class="feedback ok" style="font-size:16px;padding:8px">✅ صح!</div>';}
+  else{lose();if(fb)fb.innerHTML=`<div class="feedback no" style="font-size:16px;padding:8px">❌ خطأ — ${exp||''}</div>`;}
+}
+
+// ═══ STRUCT GAME ═════════════════════════════════════════════════════
+function buildStructGame(){
+  const el=document.getElementById('g_struct');if(!el)return;
+  const exercises=[
+    {b1:'أسباب مشكلة السكن',   b1w:['أسباب مشكلة السكن','حلول المشكلة','أنواع المنازل'],   b2:'ارتفاع الإيجارات', b2w:['ارتفاع الإيجارات','الطقس الجميل','كثرة الأشجار']},
+    {b1:'حلول مشكلة السكن',    b1w:['حلول مشكلة السكن','أسباب المشكلة','تاريخ السكن'],     b2:'الدعم الحكومي',     b2w:['الدعم الحكومي','ارتفاع الإيجارات','البطالة']},
+    {b1:'أسباب مشكلة اللاسكن', b1w:['أسباب مشكلة اللاسكن','حلول اللاسكن','أنواع المنازل'],b2:'الحروب',             b2w:['الحروب','الإيجارات','الدعم الحكومي']},
+    {b1:'حلول أزمة السكن',      b1w:['حلول أزمة السكن','أسباب الأزمة','أنواع السكن'],       b2:'التسهيلات البنكية', b2w:['التسهيلات البنكية','الفقر','البطالة']},
+  ];
+  let qi=0,score=0;
+  function render(){
+    if(qi>=exercises.length){
+      const pct=Math.round(score/exercises.length*100);
+      el.innerHTML=`<div class="q-box" style="text-align:center">
+        <div style="font-size:50px">${pct>=75?'🏆':'⭐'}</div>
+        <div class="q-text">النتيجة: ${score}/${exercises.length} (${pct}%)</div>
+        <button class="btn gold" onclick="buildStructGame()">🔄 إعادة</button>
+      </div>`;
+      if(score===exercises.length)confetti();
+      return;
+    }
+    const ex=exercises[qi];
+    el.innerHTML=`<div class="progress">تمرين ${qi+1} / ${exercises.length}</div>
+      <div class="q-box">
+        <div class="q-text" style="font-size:18px">أكمل الجملة بالنقر على الإجابة الصحيحة:</div>
+        <div class="struct-sentence">
+          هناك العديد من
+          <span class="blank-slot" id="b1slot">____</span>
+          ، نذكر منها على سبيل المثال
+          <span class="blank-slot" id="b2slot">____</span>
+        </div>
+        <div style="margin:12px 0">
+          <div style="color:var(--cyan);font-weight:700;margin-bottom:8px;font-size:17px">① اختر للفراغ الأول:</div>
+          <div class="opts">${ex.b1w.map(o=>`<div class="opt" onclick="pickB1(this,'${o}','${ex.b1}')">${o}</div>`).join('')}</div>
+        </div>
+        <div style="margin:12px 0">
+          <div style="color:var(--cyan);font-weight:700;margin-bottom:8px;font-size:17px">② اختر للفراغ الثاني:</div>
+          <div class="opts">${ex.b2w.map(o=>`<div class="opt" onclick="pickB2(this,'${o}','${ex.b2}')">${o}</div>`).join('')}</div>
+        </div>
+        <div id="st_fb"></div>
+      </div>`;
+    window._stNext=()=>{qi++;render()};
+    window._stScore=score;
+  }
+  render();
+}
+
+function pickB1(el,val,correct){
+  document.querySelectorAll('#b1slot').length&&(document.getElementById('b1slot').textContent=val);
+  document.getElementById('b1slot').classList.add('filled');
+  el.parentElement.querySelectorAll('.opt').forEach(o=>{o.onclick=null;o.style.cursor='default'});
+  if(val===correct){el.classList.add('correct');pts+=5;upd();}
+  else{el.classList.add('wrong');el.parentElement.querySelectorAll('.opt').forEach(o=>{if(o.textContent.trim()===correct)o.classList.add('correct')});lose();}
+}
+
+function pickB2(el,val,correct){
+  document.getElementById('b2slot').textContent=val;
+  document.getElementById('b2slot').classList.add('filled');
+  el.parentElement.querySelectorAll('.opt').forEach(o=>{o.onclick=null;o.style.cursor='default'});
+  const fb=document.getElementById('st_fb');
+  if(val===correct){
+    el.classList.add('correct');pts+=5;streak++;upd();confetti();
+    if(fb)fb.innerHTML='<div class="feedback ok">✅ ممتاز! الجملة صحيحة!</div>';
+    window._stScore=(window._stScore||0)+1;
+  }else{
+    el.classList.add('wrong');lose();
+    el.parentElement.querySelectorAll('.opt').forEach(o=>{if(o.textContent.trim()===correct)o.classList.add('correct')});
+    if(fb)fb.innerHTML='<div class="feedback no">❌ تحقق من إجاباتك</div>';
+  }
+  setTimeout(()=>{
+    const f=document.getElementById('st_fb');
+    if(f){const nb=document.createElement('button');nb.className='btn gold';nb.style.marginTop='10px';nb.textContent='التمرين التالي ▶';nb.onclick=window._stNext;f.appendChild(nb);}
+  },800);
+}
+
+// ═══ STATIONS (20) ════════════════════════════════════════════════════
+const ST=[
+
+// ① WARM-UP
+{p:'افعل الآن',t:'🔥 الإحماء',h:()=>`
+<span class="phase">افعل الآن — Do Now</span>
+<h2>🔥 الإحماء<span class="en">Warm-up</span></h2>
+<div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> انظر إلى الصور وفكّر... ماذا ترى؟ هل تحب هذا النوع من المنازل؟</span></div>
+<div class="grid">
+  <div class="img-card"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400" alt="house"><div class="meaning" style="font-size:18px;margin-top:8px">🏡 ما نوع هذا المنزل؟<div class="en">What type of house?</div></div></div>
+  <div class="img-card"><img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400" alt="city"><div class="meaning" style="font-size:18px;margin-top:8px">🏙️ صف هذه المدينة<div class="en">Describe this city</div></div></div>
+  <div class="img-card"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400" alt="building"><div class="meaning" style="font-size:18px;margin-top:8px">🤔 هل تحب هذا البيت؟ لماذا؟<div class="en">Do you like it?</div></div></div>
+</div>`},
+
+// ② LEARNING OUTCOMES
+{p:'نتائج التعلم',t:'🎯 أهداف الدرس',h:()=>`
+<span class="phase">نتائج التعلم — Learning Outcomes</span>
+<h2>🎯 في نهاية الدرس أستطيع أن...</h2>
+<div class="oc" style="animation-delay:.1s"><div class="oc-num">١</div><div>أوظِّف <strong style="color:var(--gold)">المفردات الجديدة</strong> في سياقات مختلفة مستعيناً بخريطة الكلمة</div></div>
+<div class="oc" style="animation-delay:.25s"><div class="oc-num">٢</div><div>أميِّز بين <strong style="color:var(--gold)">مشكلة السكن</strong> و<strong style="color:var(--red)">مشكلة اللاسكن</strong> محدِّداً أسبابَ كلٍّ منهما</div></div>
+<div class="oc" style="animation-delay:.4s"><div class="oc-num">٣</div><div>أقترح حلولاً لأزمة السكن مستخدماً التركيب اللغوي: <strong style="color:var(--cyan)">هناك العديد من... نذكر منها على سبيل المثال...</strong></div></div>
+<div class="tip" style="margin-top:18px"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> هذه أهداف حصتنا اليوم — سنتعلم معاً ونستمتع! 🎉</span></div>`},
+
+// ③ VOCABULARY
+{p:'أنا أفعل',t:'📖 القاموس',h:()=>`
+<span class="phase">أنا أفعل — I Do</span>
+<h2>📖 قاموس المفردات<span class="en">Vocabulary</span></h2>
+<div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> اضغط 🔊 على كل كلمة واستمع إليها، ثم كررها مرتين!</span></div>
+<div class="grid">${VOCAB.map(v=>`<div class="card"><div class="word">${v.ar}</div><div class="meaning">${v.m}<div class="en">${v.en}</div></div><button class="speak" onclick="say('${v.ar}')">🔊</button></div>`).join('')}</div>`},
+
+// ④ TEXT
+{p:'أنا أفعل',t:'📜 النص',h:()=>`
+<span class="phase">أنا أفعل — I Do</span>
+<h2>📜 النص<span class="en">Reading Text</span></h2>
+<div class="text-box" id="tb">يُعَدُّ السَّكنُ مُشكلةً كُبرى في كثيرٍ من دُوَلِ العالَم، وذلك للعديد من الأسباب نَذكُرُ منها على سبيل المِثال: ارتِفاعُ الإيجاراتِ في مُعظَم المُدُنِ العالَميَّة، وارتِفاع سِعرِ شِراءِ المَنازِل، وعَدَم وُجود دَعم حكومي، وعَدَم تناسُب السَّكن مع عَددِ الساكنين فيه. بالرغم من أنَّ مشكلة السكن مُعَقَّدةٌ إلَّا أنَّ هُناكَ مُشكلة أكثر تعقيداً، وهيَ مُشكلة اللاسكن، أيْ عَدَم وُجود منازل يَعيشُ فيها الأفرادُ والعائلاتُ، والعيش في الشوارع بسبب الحروب والفقر والكوارث.<div class="en">Housing is a major problem in many countries due to rising rents, high house prices, and lack of support. Homelessness — having no home at all — is an even more complex issue.</div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+  <button class="btn gold" onclick="say(document.getElementById('tb').innerText)">🔊 استمع للنص كاملاً</button>
+  <button class="btn" onclick="say('ارتفاع الإيجارات')">🔊 ارتفاع الإيجارات</button>
+  <button class="btn" onclick="say('مشكلة اللاسكن')">🔊 مشكلة اللاسكن</button>
+</div>`},
+
+// ⑤ WORD MAP (NEW)
+{p:'أنا أفعل',t:'🗺️ خريطة الكلمة',h:()=>`
+<span class="phase">أنا أفعل — I Do</span>
+<h2>🗺️ خريطة الكلمة التفاعلية<span class="en">Word Map</span></h2>
+<div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> انقر على أي كلمة لتكتشف نوعها ومعناها وضدها وجمعها!</span></div>
+<div class="wm-grid">${VOCAB.map((v,i)=>`<div class="wm-btn" onclick="showWmap(${i})"><div class="word" style="font-size:20px">${v.ar}</div><div class="en" style="display:block">${v.en}</div></div>`).join('')}</div>
+<div id="wmapInfo"></div>`},
+
+// ⑥ MATCH WORD-MEANING
+{p:'نحن نفعل',t:'🔗 صل الكلمة',h:()=>{setTimeout(buildMatch,30);return`
+<span class="phase">نحن نفعل — We Do</span>
+<h2>🔗 صل الكلمة بمعناها<span class="en">Match Word & Meaning</span></h2>
+<div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> انقر كلمة في العمود الأيمن ثم انقر معناها في العمود الأيسر!</span></div>
+<div class="progress">انقر كلمة ثم انقر معناها</div>
+<div class="match-grid"><div class="match-col" id="mL"></div><div class="match-col" id="mR"></div></div>`}},
+
+// ⑦ ANTONYMS MATCH (NEW)
+{p:'نحن نفعل',t:'↔️ الأضداد',h:()=>{setTimeout(buildAntonyms,30);return`
+<span class="phase">نحن نفعل — We Do</span>
+<h2>↔️ صل الكلمة بضدها<span class="en">Antonyms Match</span></h2>
+<div class="tip"><span class="av">👨‍🏫</span><span class="tip-text"><strong>أستاذ شادي يقول:</strong> الضد = عكس الكلمة. مثال: ضد <b style="color:var(--gold)">ارتفاع</b> هو <b style="color:var(--red)">انخفاض</b></span></div>
+<div class="progress">انقر الكلمة ثم انقر ضدها باللون الأحمر</div>
+<div class="match-grid"><div class="match-col" id="antL"></div><div class="match-col" id="antR"></div></div>`}},
+
+// ⑧ SINGULAR & PLURAL (NEW)
+{p:'نحن نفعل',t:'📚 مفرد وجمع',h:()=>`<span class="phase">نحن نفعل — We Do</span><h2>📚 المفرد والجمع<span class="en">Singular & Plural</span></h2><div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> المفرد = كلمة واحدة. الجمع = أكثر من اثنين!</span></div><div id="g_sp"></div>`,
+init:()=>{runGame('g_sp',[
+  {q:'جمع كلمة "منزل" هو؟',opts:['منازل','منزلات','مناهل'],a:0,exp:'منزل ← منازل'},
+  {q:'مفرد كلمة "دول" هو؟',opts:['دولة','دائرة','دار'],a:0,exp:'دول ← دولة'},
+  {q:'جمع كلمة "مشكلة" هو؟',opts:['مشاكل','مشكلات','كلاهما صحيح'],a:2,exp:'مشكلة ← مشاكل / مشكلات'},
+  {q:'مفرد كلمة "شوارع" هو؟',opts:['شارع','شعر','شوار'],a:0,exp:'شوارع ← شارع'},
+  {q:'جمع كلمة "عائلة" هو؟',opts:['عائلات','عوائل','كلاهما صحيح'],a:2,exp:'عائلة ← عائلات / عوائل'},
+  {q:'مفرد كلمة "أفراد" هو؟',opts:['فرد','فردة','فارد'],a:0,exp:'أفراد ← فرد'},
+  {q:'جمع كلمة "مدينة" هو؟',opts:['مدن','مدائن','كلاهما صحيح'],a:2,exp:'مدينة ← مدن / مدائن'},
+  {q:'مفرد كلمة "إيجارات" هو؟',opts:['إيجار','أجرة','إجارة'],a:0,exp:'إيجارات ← إيجار'},
+])}},
+
+// ⑨ CATCH THE WORD
+{p:'نحن نفعل',t:'🎯 اصطد الكلمة',h:()=>`<span class="phase">نحن نفعل — We Do</span><h2>🎯 اصطد الكلمة<span class="en">Catch the Word</span></h2><div id="g1"></div>`,
+init:()=>{const qs=VOCAB.slice(0,10).map(v=>{const w=VOCAB.filter(x=>x!==v).sort(()=>Math.random()-.5).slice(0,3);const o=[v,...w].sort(()=>Math.random()-.5);return{q:`اختر الكلمة التي معناها: <b style="color:var(--gold)">${v.m}</b>`,opts:o.map(x=>x.ar),a:o.indexOf(v),exp:`${v.ar} = ${v.m}`}});runGame('g1',qs)}},
+
+// ⑩ FILL THE BLANK
+{p:'نحن نفعل',t:'📝 أكمل الفراغ',h:()=>`<span class="phase">نحن نفعل — We Do</span><h2>📝 أكمل الفراغ<span class="en">Fill in the Blank</span></h2><div id="g2"></div>`,
+init:()=>{runGame('g2',[
+  {q:'ارتفاع _____ من أسباب مشكلة السكن.',opts:['الإيجارات','المدارس','الأشجار'],a:0},
+  {q:'_____ يعني عدم وجود منزل.',opts:['السكن','اللاسكن','الإيجار'],a:1},
+  {q:'يعيش من بلا منزل في _____.',opts:['الفنادق','القصور','الشوارع'],a:2},
+  {q:'مشكلة السكن مشكلة _____.',opts:['بسيطة','معقّدة','سهلة'],a:1},
+  {q:'_____ هي بلاد العالم.',opts:['المنازل','الدول','الشوارع'],a:1},
+  {q:'من حلول مشكلة السكن: _____ الحكومي.',opts:['الإهمال','الدعم','الارتفاع'],a:1},
+  {q:'اللاسكن أكثر _____ من مشكلة السكن.',opts:['بساطةً','سهولةً','تعقيداً'],a:2},
+  {q:'من أسباب اللاسكن: _____ والفقر.',opts:['الحدائق','الحروب','الرياضة'],a:1},
+])}},
+
+// ⑪ UNSCRAMBLE
+{p:'نحن نفعل',t:'🔤 رتّب الحروف',h:()=>`<span class="phase">نحن نفعل — We Do</span><h2>🔤 رتّب الحروف<span class="en">Unscramble</span></h2><div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> الحروف مبعثرة — أعد ترتيبها لتكوّن كلمة!</span></div><div id="g3"></div>`,
+init:()=>{const qs=VOCAB.slice(0,8).map(v=>{const sc=v.ar.split('').sort(()=>Math.random()-.5).join(' ');const d=VOCAB.filter(x=>x!==v).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.ar);const o=[v.ar,...d].sort(()=>Math.random()-.5);return{q:`رتّب الحروف: <b style="color:var(--cyan);font-size:30px">${sc}</b>`,opts:o,a:o.indexOf(v.ar)}});runGame('g3',qs)}},
+
+// ⑫ TRUE / FALSE (NEW)
+{p:'نحن نفعل',t:'✅ صح أم خطأ',h:()=>`
+<span class="phase">نحن نفعل — We Do</span>
+<h2>✅ صح أم خطأ<span class="en">True or False</span></h2>
+<div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> انقر ✅ إذا كانت العبارة صحيحة، و❌ إذا كانت خاطئة</span></div>
+<div id="tf_wrap"></div>`,
+init:()=>{
+  const stmts=[
+    {t:'ارتفاع الإيجارات من أسباب مشكلة السكن.',a:true},
+    {t:'اللاسكن يعني عدم وجود منزل.',a:true},
+    {t:'يعيش من يعانون من اللاسكن في الفنادق.',a:false,exp:'يعيشون في الشوارع'},
+    {t:'زيادة عدد السكان لا تؤثر في مشكلة السكن.',a:false,exp:'زيادة السكان من أسباب مشكلة السكن'},
+    {t:'الفقر من أسباب مشكلة اللاسكن.',a:true},
+    {t:'مشكلة السكن أكثر تعقيداً من مشكلة اللاسكن.',a:false,exp:'مشكلة اللاسكن هي الأكثر تعقيداً'},
+    {t:'الحروب من أسباب مشكلة اللاسكن.',a:true},
+    {t:'الدعم الحكومي من حلول مشكلة السكن.',a:true},
+  ];
+  const w=document.getElementById('tf_wrap');if(!w)return;
+  w.innerHTML=stmts.map((s,i)=>`
+    <div class="tf-stmt" id="tf_${i}">
+      <div class="tf-text">${i+1}. ${s.t}</div>
+      <div class="tf-btns">
+        <button class="tf-btn yes" onclick="checkTF(${i},true,${s.a},'${s.exp||''}')">✅ صح</button>
+        <button class="tf-btn no" onclick="checkTF(${i},false,${s.a},'${s.exp||''}')">❌ خطأ</button>
+      </div>
+      <div id="tf_fb_${i}"></div>
+    </div>`).join('');
+}},
+
+// ⑬ CLASSIFY CAUSES (NEW)
+{p:'نحن نفعل',t:'⚡ أسباب المشكلة',h:()=>`
+<span class="phase">نحن نفعل — We Do</span>
+<h2>⚡ صنّف الأسباب<span class="en">Classify Causes</span></h2>
+<div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> انقر على السبب ثم انقر على المجموعة الصحيحة لتضعه فيها!</span></div>
+<div id="causes_g"></div>`,
+init:()=>{buildClassify('causes_g',
+  [{word:'ارتفاع الإيجارات',zone:'sakn'},{word:'زيادة السكان',zone:'sakn'},{word:'ضعف الدخل',zone:'sakn'},{word:'سوء التخطيط',zone:'sakn'},{word:'الفقر',zone:'lasakn'},{word:'البطالة',zone:'lasakn'},{word:'الحروب',zone:'lasakn'},{word:'الكوارث',zone:'lasakn'}],
+  [{id:'sakn',label:'🏠 مشكلة السكن'},{id:'lasakn',label:'🏚️ مشكلة اللاسكن'}]
+)}},
+
+// ⑭ GRAMMAR: حرف جر / استفهام / عطف (NEW)
+{p:'نحن نفعل',t:'📐 صنّف النحو',h:()=>`<span class="phase">نحن نفعل — We Do</span><h2>📐 صنّف الكلمات النحوية<span class="en">Grammar</span></h2><div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> حروف الجر: <b>في، عن، على</b> — أدوات الاستفهام: <b>هل، ماذا، كيف</b> — حروف العطف: <b>ثم، و، أو</b></span></div><div id="g_gram"></div>`,
+init:()=>{runGame('g_gram',[
+  {q:'ما نوع كلمة "في" في: "السكن في المدن"؟',opts:['حرف جر','أداة استفهام','حرف عطف'],a:0,exp:'"في" حرف جر'},
+  {q:'ما نوع كلمة "هل" في: "هل لديك منزل؟"؟',opts:['حرف جر','أداة استفهام','حرف عطف'],a:1,exp:'"هل" أداة استفهام'},
+  {q:'ما نوع كلمة "و" في: "الأفراد والعائلات"؟',opts:['حرف جر','أداة استفهام','حرف عطف'],a:2,exp:'"و" حرف عطف'},
+  {q:'ما نوع كلمة "عن" في: "تحدث عن المشكلة"؟',opts:['حرف جر','أداة استفهام','حرف عطف'],a:0,exp:'"عن" حرف جر'},
+  {q:'ما نوع كلمة "ماذا" في: "ماذا ترى؟"؟',opts:['حرف جر','أداة استفهام','حرف عطف'],a:1,exp:'"ماذا" أداة استفهام'},
+  {q:'ما نوع كلمة "أو" في: "منزل أو شقة"؟',opts:['حرف جر','أداة استفهام','حرف عطف'],a:2,exp:'"أو" حرف عطف'},
+  {q:'ما نوع كلمة "على" في: "على سبيل المثال"؟',opts:['حرف جر','أداة استفهام','حرف عطف'],a:0,exp:'"على" حرف جر'},
+  {q:'ما نوع كلمة "كيف" في: "كيف نحل المشكلة؟"؟',opts:['حرف جر','أداة استفهام','حرف عطف'],a:1,exp:'"كيف" أداة استفهام'},
+])}},
+
+// ⑮ PRONOUNS & NOUNS (NEW)
+{p:'نحن نفعل',t:'🔵 ضمائر وأسماء',h:()=>`<span class="phase">نحن نفعل — We Do</span><h2>🔵 ضمائر وأسماء إشارة وموصولة<span class="en">Pronouns & Nouns</span></h2><div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> ضمائر: <b>هو، هي، هم</b> — إشارة: <b>هذا، هذه، هؤلاء</b> — موصولة: <b>الذي، التي، الذين</b></span></div><div id="g_pron"></div>`,
+init:()=>{runGame('g_pron',[
+  {q:'ما نوع كلمة "هذا" في: "هذا منزل جميل"؟',opts:['ضمير','اسم إشارة','اسم موصول'],a:1,exp:'"هذا" اسم إشارة'},
+  {q:'ما نوع كلمة "الذي" في: "الرجل الذي يسكن هنا"؟',opts:['ضمير','اسم إشارة','اسم موصول'],a:2,exp:'"الذي" اسم موصول'},
+  {q:'ما نوع كلمة "هو" في: "هو يسكن في دبي"؟',opts:['ضمير','اسم إشارة','اسم موصول'],a:0,exp:'"هو" ضمير'},
+  {q:'ما نوع كلمة "هذه" في: "هذه مشكلة كبيرة"؟',opts:['ضمير','اسم إشارة','اسم موصول'],a:1,exp:'"هذه" اسم إشارة'},
+  {q:'ما نوع كلمة "التي" في: "المشكلة التي أراها"؟',opts:['ضمير','اسم إشارة','اسم موصول'],a:2,exp:'"التي" اسم موصول'},
+  {q:'ما نوع كلمة "هم" في: "هم يعيشون في الشوارع"؟',opts:['ضمير','اسم إشارة','اسم موصول'],a:0,exp:'"هم" ضمير'},
+  {q:'ما نوع كلمة "هؤلاء" في: "هؤلاء لا يملكون منازل"؟',opts:['ضمير','اسم إشارة','اسم موصول'],a:1,exp:'"هؤلاء" اسم إشارة'},
+  {q:'ما نوع كلمة "الذين" في: "الناس الذين يعانون من اللاسكن"؟',opts:['ضمير','اسم إشارة','اسم موصول'],a:2,exp:'"الذين" اسم موصول'},
+])}},
+
+// ⑯ HOUSING vs HOMELESSNESS
+{p:'أنت تفعل',t:'🏚️ سكن أم لاسكن',h:()=>`<span class="phase">أنت تفعل — You Do</span><h2>🏚️ صنّف المشكلة<span class="en">Classify</span></h2><div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> يوجد منزل غير مناسب = مشكلة سكن ┃ لا يوجد منزل إطلاقاً = مشكلة لاسكن</span></div><div id="g5"></div>`,
+init:()=>{runGame('g5',[
+  {q:'سافرتُ إلى الإمارات ولم أجد منزلاً أو فندقاً أسكن فيه.',opts:['مشكلة سكن','مشكلة لاسكن'],a:1,exp:'لا يوجد مسكن إطلاقاً'},
+  {q:'اشتريتُ بيتاً صغيراً لا يتناسب مع أفراد أسرتي.',opts:['مشكلة سكن','مشكلة لاسكن'],a:0,exp:'يوجد منزل لكن غير مناسب'},
+  {q:'راشد يريد شراء بيت في دبي لكن وجده غالياً جداً.',opts:['مشكلة سكن','مشكلة لاسكن'],a:0,exp:'يوجد منزل لكن بسعر مرتفع'},
+  {q:'عائلة تعيش في الشارع بسبب الفقر.',opts:['مشكلة سكن','مشكلة لاسكن'],a:1,exp:'لا يوجد منزل → لاسكن'},
+  {q:'ارتفاع الإيجارات يمنع كثيرين من السكن.',opts:['مشكلة سكن','مشكلة لاسكن'],a:0},
+  {q:'الحروب تركت الناس بلا بيوت.',opts:['مشكلة سكن','مشكلة لاسكن'],a:1,exp:'الحروب → لاسكن'},
+  {q:'المنزل صغير ولا يتسع للعائلة الكبيرة.',opts:['مشكلة سكن','مشكلة لاسكن'],a:0},
+  {q:'شخص فقد عمله وأُخرج من منزله وبات في الشارع.',opts:['مشكلة سكن','مشكلة لاسكن'],a:1,exp:'لا يوجد مسكن → لاسكن'},
+])}},
+
+// ⑰ LANGUAGE STRUCTURE (NEW - click-based)
+{p:'أنت تفعل',t:'🔑 التركيب اللغوي',h:()=>`
+<span class="phase">أنت تفعل — You Do</span>
+<h2>🔑 التركيب اللغوي<span class="en">Language Structure</span></h2>
+<div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> القالب: <b style="color:var(--gold)">هناك العديد من [؟] ، نذكر منها على سبيل المثال [؟]</b></span></div>
+<div id="g_struct"></div>`,
+init:()=>buildStructGame()},
+
+// ⑱ GUESS THE WORD
+{p:'أنت تفعل',t:'🤔 خمّن الكلمة',h:()=>`<span class="phase">أنت تفعل — You Do</span><h2>🤔 خمّن الكلمة<span class="en">Guess the Word</span></h2><div id="g4"></div>`,
+init:()=>{runGame('g4',[
+  {q:'🏠 أنا مكان للعيش... من أنا؟',opts:['السكن','الشارع','الإيجار'],a:0},
+  {q:'😤 أنا عكس الحل... من أنا؟',opts:['دولة','مشكلة','عائلة'],a:1},
+  {q:'💰 أنا مال يُدفع شهرياً للسكن... من أنا؟',opts:['الإيجار','المدينة','الفرد'],a:0},
+  {q:'😔 أنا عدم وجود منزل... من أنا؟',opts:['اللاسكن','السكن','الارتفاع'],a:0},
+  {q:'📈 أنا عكس الانخفاض... من أنا؟',opts:['ارتفاع','مشكلة','مدينة'],a:0},
+  {q:'👨‍👩‍👧‍👦 أنا مجموعة أفراد تعيش معاً... من أنا؟',opts:['عائلة','شارع','دولة'],a:0},
+  {q:'🌍 أنا بلاد العالم... من أنا؟',opts:['المنازل','الدول','الشوارع'],a:1},
+  {q:'🤝 أنا مساعدة الدولة للمواطنين... من أنا؟',opts:['اللاسكن','الدعم الحكومي','الإيجار'],a:1},
+])}},
+
+// ⑲ MILLIONAIRE
+{p:'أنت تفعل',t:'💰 من سيربح المليون',h:()=>`<span class="phase">أنت تفعل — You Do</span><h2>💰 من سيربح المليون؟<span class="en">Millionaire</span></h2><div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> هذا هو الاختبار الكبير! فكّر جيداً قبل الإجابة! 💡</span></div><div id="g6"></div>`,
+init:()=>{runGame('g6',[
+  {q:'ما معنى "اللاسكن"؟',opts:['سكن فاخر','عدم وجود منزل','منزل كبير','إيجار مرتفع'],a:1},
+  {q:'من أسباب مشكلة السكن:',opts:['ارتفاع الإيجارات','كثرة الأشجار','الطقس الجميل','قلة السيارات'],a:0},
+  {q:'مفرد "منازل":',opts:['منزل','مدينة','عائلة','شارع'],a:0},
+  {q:'مضاد "ارتفاع":',opts:['زيادة','انخفاض','ثبات','تحسّن'],a:1},
+  {q:'أين يعيش من لا يملك منزلاً؟',opts:['الفنادق','القصور','الشوارع','الحدائق'],a:2},
+  {q:'جمع "عائلة":',opts:['عائلات','عائلون','عوائل','عائلات وعوائل كلاهما'],a:3},
+  {q:'ما التركيب اللغوي المستخدم في الدرس؟',opts:['إذا... فـ...','هناك العديد من... نذكر منها...','كلما... كلما...','مع ذلك...'],a:1},
+  {q:'الفقر من أسباب مشكلة:',opts:['السكن فقط','اللاسكن فقط','كلتيهما','لا أحد منهما'],a:1},
+  {q:'ضد "معقّدة":',opts:['سهلة','صعبة','كبيرة','بسيطة'],a:3},
+  {q:'ما حل مشكلة السكن وفق النص؟',opts:['الدعم الحكومي','رفع الأسعار','الإهمال','البطالة'],a:0},
+])}},
+
+// ⑳ EXIT TICKET
+{p:'تذكرة الخروج',t:'🎫 تذكرة الخروج',h:()=>`
+<span class="phase">تذكرة الخروج — Exit Ticket</span>
+<h2>🎫 تذكرة الخروج<span class="en">Exit Ticket</span></h2>
+<div class="tip"><span class="av">👨‍🏫</span><span class="tt"><strong>أستاذ شادي يقول:</strong> أجب عن 10 أسئلة لتغادر الحصة بتميّز وتحصل على شهادتك! 🏅</span></div>
+<div id="g7"></div><div id="cert"></div>`,
+init:()=>{
+  runGame('g7',[
+    {q:'١) معنى "السكن"؟',opts:['مكان للعيش','طعام','لون'],a:0},
+    {q:'٢) "الإيجارات" تعني:',opts:['مال السكن','أشجار','سيارات'],a:0},
+    {q:'٣) مفرد "دول":',opts:['دولة','دائرة','دار'],a:0},
+    {q:'٤) من أسباب مشكلة السكن:',opts:['ارتفاع الإيجارات','الأمطار','الحدائق'],a:0},
+    {q:'٥) "اللاسكن" يعني:',opts:['عدم وجود منزل','منزل كبير','شقة'],a:0},
+    {q:'٦) أين يعيش من بلا منزل؟',opts:['الشوارع','الفنادق','المدارس'],a:0},
+    {q:'٧) مضاد "بسيطة":',opts:['سهلة','معقّدة','صغيرة'],a:1},
+    {q:'٨) جمع "فرد":',opts:['أفراد','فرود','فردات'],a:0},
+    {q:'٩) من حلول مشكلة السكن:',opts:['الدعم الحكومي','رفع الأسعار','الإهمال'],a:0},
+    {q:'١٠) "هناك العديد من... نذكر منها..." هو:',opts:['تركيب لغوي','سؤال','شعر'],a:0},
+  ], (score, total)=>{
+    // Certificate shown only when game is truly finished
+    const pct=Math.round(score/total*100);
+    const grade=pct>=90?'ممتاز':pct>=70?'جيد جداً':pct>=50?'جيد':'تحتاج للمراجعة';
+    const stars=pct>=90?'⭐⭐⭐':pct>=70?'⭐⭐':'⭐';
+    const cert=document.getElementById('cert');
+    if(cert){
+      cert.innerHTML=`<div class="cert">
+        <div style="font-size:52px;margin-bottom:6px">🏅</div>
+        <div style="font-size:32px;color:var(--gold);font-weight:900;margin-bottom:10px">شهادة إتقان</div>
+        <div style="font-size:22px;margin:10px 0">أتقنت درس <b style="color:var(--cyan)">منزل الأحلام</b></div>
+        <div style="font-size:20px;margin:8px 0">النتيجة: <b style="color:var(--gold)">${score}/${total}</b> (${pct}%) — ${grade} ${stars}</div>
+        <div style="color:var(--gold);font-size:20px;margin-top:14px;font-weight:700">أستاذ شادي يقول: أحسنت! 👏🎉</div>
+      </div>`;
+      if(pct>=70)confetti();
+    }
+  });
+}}
+
+]; // END ST
+
+// ═══ NAV & NAVIGATION ══════════════════════════════════════════════
+function buildNav(){
+  const nav=document.getElementById('nav');
+  ST.forEach((s,i)=>{const b=document.createElement('button');b.textContent=`${i+1}. ${s.t}`;b.onclick=()=>go(i);nav.appendChild(b)});
+}
+
+function go(i){
+  cur=i;
+  const stage=document.getElementById('stage');
+  stage.innerHTML=ST[i].h();
+  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',j===i));
+  updateBadge();
+  if(ST[i].init)ST[i].init();
+}
+
+function next(){if(cur<ST.length-1)go(cur+1)}
+function prev(){if(cur>0)go(cur-1)}
+
+// ═══ KEYBOARD SHORTCUTS ════════════════════════════════════════════
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.code==='ArrowRight'||e.code==='Space'){e.preventDefault();next()}
+  if(e.code==='ArrowLeft'){e.preventDefault();prev()}
+  if(e.key==='t'||e.key==='T')document.body.classList.toggle('show-en');
+  if(e.key==='f'||e.key==='F')toggleFS();
+});
+</script>
+</body>
+</html>
